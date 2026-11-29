@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- TITLE: must carry the version number. Pattern: "{Doc Title} v{N.N} — {subtitle}" -->
+<title>Streaming From the Signal Up v1.1 — a field guide to television economics</title>
+<meta name="description" content="A field guide to TV and streaming economics: the pay-TV bundle and how it unwound, subscriber math, churn, content amortization, sports rights, carriage, platforms and the deals that reshaped the industry." />
+<meta name="theme-color" content="#f5f5f7" id="themeColorMeta" />
+<meta name="color-scheme" content="light dark" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Streaming From the Signal Up v1.1" />
+<meta property="og:description" content="A field guide to TV and streaming economics: the pay-TV bundle and how it unwound, subscriber math, churn, content amortization, sports rights, carriage, platforms and the deals that reshaped the industry." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%230071e3'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700;8..60,900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   TOKENS — the ONLY place literal colors are allowed in this file.
+   Every rule below this block references var(--…). No exceptions.
+   Light and dark are declared as matched pairs so nothing can go
+   white-on-white or black-on-black when the theme flips.
+   ========================================================================= */
+:root{
+  color-scheme:light;
+  /* page + surfaces */
+  --bg:#f5f5f7;
+  --bg-grad-1:rgba(234,243,255,.85);
+  --bg-grad-2:rgba(255,240,223,.75);
+  --bg-grad-3:#fbfbfd;
+  --bg-grad-4:#eff2f6;
+  --surface:#ffffff;
+  --surface-2:#f0f0f3;
+  --surface-3:#f1f3f5;
+  --glass:rgba(255,255,255,.72);
+  --glass-2:rgba(255,255,255,.60);
+  --glass-border:rgba(255,255,255,.72);
+  --nav-bg:rgba(245,245,247,.90);
+  /* text */
+  --ink:#111114;
+  --ink-2:#3a3f4c;
+  --ink-3:#4a505c;
+  --ink-dim:#6b6f7b;
+  --ink-strong:#000000;
+  /* lines */
+  --line:rgba(0,0,0,.09);
+  --line-2:rgba(0,0,0,.16);
+  --line-solid:#e3e3e8;
+  --line-strong:#d2d2d7;
+  /* accents */
+  --blue:#0071e3;      --blue-ink:#0057b8;    --blue-soft:#e9f3ff;
+  --green:#1f8f4e;     --green-ink:#0f6a36;   --green-soft:#e9f7ee;
+  --orange:#b65f00;    --orange-ink:#8a4800;  --orange-soft:#fff1df;
+  --purple:#6b47d6;    --purple-ink:#4d32a3;  --purple-soft:#f0edff;
+  --red:#bd2b28;       --red-ink:#a52320;     --red-soft:#fdeceb;
+  --on-accent:#ffffff;
+  /* inverted panel — the deliberately high-contrast block.
+     Dark in light mode; a LIFTED panel in dark mode so it never vanishes. */
+  --invert-bg:#141417;
+  --invert-ink:#f5f5f7;
+  --invert-ink-2:#c9ccd3;
+  --invert-line:#2a2a30;
+  /* code */
+  --code-bg:#141417;   --code-ink:#e6e8ee;    --code-line:#2a2a30;
+  --code-c:#7f8798; --code-k:#6fb2ff; --code-g:#63d193; --code-r:#ff7b72; --code-y:#ffc46b;
+  --code-light-bg:#f1f2f4; --code-light-ink:#1c1f26;
+  /* callouts */
+  --note-bg:rgba(0,113,227,.05);   --note-line:rgba(0,113,227,.20);
+  --warn-bg:#fff7e8;               --warn-line:#f2d6a7;  --warn-ink:#5c3b00;
+  /* chrome */
+  --strip-bg:#111114;  --strip-ink:#ffffff;
+  --strip-btn:rgba(255,255,255,.10); --strip-btn-hover:rgba(255,255,255,.20);
+  --strip-line:rgba(255,255,255,.20);
+  --pill-bg:rgba(255,255,255,.68);  --pill-ink:#252934;
+  --pill-on-bg:#111114;             --pill-on-ink:#ffffff;
+  --shadow:0 18px 60px rgba(0,0,0,.10);
+  --shadow-2:0 8px 28px rgba(0,0,0,.08);
+  --shadow-hover:0 16px 50px rgba(0,0,0,.11);
+  --orb-opacity:.72;
+  --gradtext:linear-gradient(102deg,#17191d 0%,#465365 48%,#0874dc 86%,#0068c9 100%);
+  --gradtext-fallback:#34475f;
+  /* type + geometry */
+  --serif:'Source Serif 4', ui-serif, Georgia, serif;
+  --sans:'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', Segoe UI, sans-serif;
+  --mono:'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  --radius:28px; --radius-2:18px;
+}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d0d10;
+  --bg-grad-1:rgba(23,42,71,.55);
+  --bg-grad-2:rgba(58,40,20,.45);
+  --bg-grad-3:#101015;
+  --bg-grad-4:#0a0a0d;
+  --surface:#17171c;
+  --surface-2:#1d1d23;
+  --surface-3:#22222a;
+  --glass:rgba(30,30,37,.72);
+  --glass-2:rgba(30,30,37,.60);
+  --glass-border:rgba(255,255,255,.10);
+  --nav-bg:rgba(16,16,20,.90);
+  --ink:#f2f2f5;
+  --ink-2:#c3c7d1;
+  --ink-3:#adb2bd;
+  --ink-dim:#9096a3;
+  --ink-strong:#ffffff;
+  --line:rgba(255,255,255,.12);
+  --line-2:rgba(255,255,255,.20);
+  --line-solid:#2b2b33;
+  --line-strong:#3a3a44;
+  --blue:#4da3ff;      --blue-ink:#8cc3ff;    --blue-soft:rgba(77,163,255,.16);
+  --green:#4bc47d;     --green-ink:#7fd9a2;   --green-soft:rgba(75,196,125,.16);
+  --orange:#f0a23c;    --orange-ink:#f5bd72;  --orange-soft:rgba(240,162,60,.16);
+  --purple:#a78bfa;    --purple-ink:#c4b1ff;  --purple-soft:rgba(167,139,250,.18);
+  --red:#f0736e;       --red-ink:#f79b97;     --red-soft:rgba(240,115,110,.16);
+  --on-accent:#0d0d10;
+  --invert-bg:#22222b;
+  --invert-ink:#f5f5f7;
+  --invert-ink-2:#c9ccd3;
+  --invert-line:#3d3d49;
+  --code-bg:#101014;   --code-ink:#e6e8ee;    --code-line:#2f2f3a;
+  --code-light-bg:#1b1b21; --code-light-ink:#dfe2e9;
+  --note-bg:rgba(77,163,255,.10);  --note-line:rgba(77,163,255,.30);
+  --warn-bg:rgba(240,162,60,.12);  --warn-line:rgba(240,162,60,.34); --warn-ink:#f3cd95;
+  --strip-bg:#000000;  --strip-ink:#f2f2f5;
+  --strip-btn:rgba(255,255,255,.10); --strip-btn-hover:rgba(255,255,255,.22);
+  --strip-line:rgba(255,255,255,.22);
+  --pill-bg:rgba(255,255,255,.07);  --pill-ink:#dcdfe7;
+  --pill-on-bg:#f2f2f5;             --pill-on-ink:#0d0d10;
+  --shadow:0 18px 60px rgba(0,0,0,.55);
+  --shadow-2:0 8px 28px rgba(0,0,0,.45);
+  --shadow-hover:0 16px 50px rgba(0,0,0,.60);
+  --orb-opacity:.30;
+  --gradtext:linear-gradient(102deg,#ffffff 0%,#cdd8e8 48%,#6fb2ff 86%,#4da3ff 100%);
+  --gradtext-fallback:#cfe0f5;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* ============================ base ============================ */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 0%, var(--bg-grad-1) 0, transparent 38%),
+    radial-gradient(circle at 80% 8%, var(--bg-grad-2) 0, transparent 32%),
+    linear-gradient(180deg, var(--bg-grad-3) 0, var(--bg) 45%, var(--bg-grad-4) 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.45;
+  transition:background-color .2s ease, color .2s ease;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1460px;margin:0 auto;padding:0 26px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.vlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--mono)}
+
+/* ============================ topbar ============================ */
+.topbar{position:sticky;top:0;z-index:60}
+.contact-strip{background:var(--strip-bg);color:var(--strip-ink);border-bottom:1px solid var(--strip-line)}
+.contact-strip-inner{max-width:1460px;margin:0 auto;padding:8px 26px;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.contact-link{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;border:1px solid var(--strip-line);background:var(--strip-btn);color:var(--strip-ink);font-size:12px;font-weight:700;letter-spacing:-.01em;transition:background .16s,transform .16s}
+.contact-link:hover{background:var(--strip-btn-hover);transform:translateY(-1px)}
+.contact-link svg{width:14px;height:14px;fill:currentColor;flex:0 0 auto}
+.themetoggle{display:inline-flex;align-items:center;gap:7px;margin-left:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--strip-line);background:var(--strip-btn);color:var(--strip-ink);font-family:var(--sans);font-size:12px;font-weight:700;cursor:pointer;transition:background .16s,transform .16s}
+.themetoggle:hover{background:var(--strip-btn-hover);transform:translateY(-1px)}
+.themetoggle svg{width:14px;height:14px;fill:currentColor;flex:0 0 auto}
+html[data-theme="light"] .themetoggle .i-moon{display:block}
+html[data-theme="light"] .themetoggle .i-sun{display:none}
+html[data-theme="dark"]  .themetoggle .i-moon{display:none}
+html[data-theme="dark"]  .themetoggle .i-sun{display:block}
+
+.nav{background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1460px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:13px 26px}
+.brand{font-weight:800;letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+.brand span{font-family:var(--serif);font-weight:900}
+.brand .vtag{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink-dim);letter-spacing:.02em;margin-left:6px}
+.navlinks{display:flex;gap:6px;margin-left:auto;flex-wrap:nowrap;overflow-x:auto;min-width:0;padding-bottom:2px;scrollbar-width:thin}
+.navlinks a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--pill-bg);color:var(--pill-ink);padding:8px 12px;border-radius:999px;font-size:13px;cursor:pointer}
+.navlinks a.active{background:var(--pill-on-bg);color:var(--pill-on-ink);border-color:var(--pill-on-bg)}
+.menubtn{display:none;margin-left:auto;border:1px solid var(--line);background:var(--pill-bg);border-radius:12px;width:40px;height:36px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.menubtn i{display:block;width:16px;height:1.6px;background:var(--ink);border-radius:2px}
+.drawer{display:none;border-top:1px solid var(--line);background:var(--nav-bg);backdrop-filter:blur(18px);padding:12px 16px 16px}
+.drawer.open{display:block}
+.drawer a{display:block;padding:11px 4px;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink)}
+
+/* ============================ hero ============================ */
+.hero{min-height:78vh;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:46px 0 26px}
+.orb{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;opacity:var(--orb-opacity);filter:blur(22px)}
+.orb.a{width:540px;height:540px;background:radial-gradient(circle at 36% 34%,var(--blue) 0 14%,transparent 72%);right:-155px;top:-118px}
+.orb.b{width:370px;height:370px;background:radial-gradient(circle at 58% 44%,var(--orange) 0 14%,transparent 72%);left:-142px;bottom:54px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:16px}
+.eyebrow b{color:var(--ink-2)}
+.h1{font-family:var(--serif);font-size:clamp(48px,7vw,104px);line-height:.92;letter-spacing:-.06em;margin:0 0 24px;color:var(--ink)}
+.h1 em{font-style:normal;background:var(--gradtext);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gradtext-fallback)}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.h1 em{background:none;-webkit-text-fill-color:currentColor;color:var(--gradtext-fallback)}}
+.lede{font-size:clamp(18px,2.1vw,25px);line-height:1.34;color:var(--ink-2);max-width:840px;margin:0 0 26px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.cta{background:var(--pill-on-bg);color:var(--pill-on-ink);border:1px solid var(--pill-on-bg);border-radius:999px;padding:13px 17px;font-weight:700;display:inline-flex;gap:9px;align-items:center;font-size:14.5px;cursor:pointer;font-family:var(--sans)}
+.cta.secondary{background:var(--glass);color:var(--ink);border:1px solid var(--line-2)}
+
+/* ============================ sections ============================ */
+.section{padding:70px 0;scroll-margin-top:124px}
+.section h2{font-family:var(--serif);font-size:clamp(36px,4.4vw,64px);line-height:.96;letter-spacing:-.05em;margin:0 0 14px;color:var(--ink)}
+.section h3.sub-h{font-family:var(--serif);font-size:28px;letter-spacing:-.04em;margin:40px 0 8px;font-weight:700;color:var(--ink)}
+.section .sub{font-size:18.5px;color:var(--ink-3);max-width:940px;margin:0 0 28px;line-height:1.5}
+.section p{color:var(--ink-3)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.rule{height:1px;background:var(--line);margin:0;border:0}
+
+/* ============================ components ============================ */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow-2);transition:transform .18s ease,box-shadow .18s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.card h3{margin:0 0 9px;font-size:19px;letter-spacing:-.035em;line-height:1.15;color:var(--ink)}
+.card p{margin:0;color:var(--ink-3);font-size:14px}
+.card ul{margin:10px 0 0;padding-left:17px;color:var(--ink-3);font-size:13.5px}
+.card li{margin:0 0 6px}
+
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-2);padding:22px}
+.panel h3{margin:0 0 6px;font-size:21px;letter-spacing:-.035em;color:var(--ink)}
+.panel p,.panel li{color:var(--ink-3);font-size:14.5px}
+.panel ul,.panel ol{margin:12px 0 0;padding-left:18px}
+
+/* inverted panel: high-contrast in BOTH themes */
+.panel.invert,.plainbox{background:var(--invert-bg);border:1px solid var(--invert-line);color:var(--invert-ink);border-radius:24px;padding:26px 28px;box-shadow:var(--shadow)}
+.panel.invert h3,.plainbox h3{color:var(--invert-ink);font-family:var(--serif);font-size:24px;letter-spacing:-.035em;margin:0 0 10px}
+.panel.invert p,.panel.invert li,.plainbox p{color:var(--invert-ink-2);font-size:15.5px;line-height:1.6}
+
+.stat{padding:18px;background:var(--glass);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-2)}
+.stat .n{font-family:var(--serif);font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:.9;color:var(--ink)}
+.stat .t{font-size:12.5px;color:var(--ink-dim);margin-top:8px;line-height:1.4}
+
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;color:var(--ink-2);background:var(--surface-3);border:1px solid var(--line);border-radius:999px;padding:5px 8px;display:inline-block}
+.tag.blue{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-soft)}
+.tag.green{background:var(--green-soft);color:var(--green-ink);border-color:var(--green-soft)}
+.tag.orange{background:var(--orange-soft);color:var(--orange-ink);border-color:var(--orange-soft)}
+.tag.purple{background:var(--purple-soft);color:var(--purple-ink);border-color:var(--purple-soft)}
+.tag.red{background:var(--red-soft);color:var(--red-ink);border-color:var(--red-soft)}
+
+.fieldnote{font-size:13.5px;line-height:1.6;color:var(--ink-3);background:var(--note-bg);border:1px solid var(--note-line);border-left:3px solid var(--blue);border-radius:14px;padding:14px 18px;margin:24px 0;max-width:90ch}
+.fieldnote b{color:var(--blue)}
+.warning{background:var(--warn-bg);border:1px solid var(--warn-line);border-left:3px solid var(--orange);border-radius:14px;padding:14px 18px;color:var(--warn-ink);margin:22px 0;font-size:13.5px;max-width:90ch}
+.warning b{color:var(--orange-ink)}
+
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:100px;border:1px solid var(--line-strong);background:var(--pill-bg);color:var(--ink-3);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink-dim);color:var(--ink)}
+.chip.active{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+
+.tablewrap{background:var(--glass);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-2);overflow:hidden}
+.table-scroll{overflow:auto}
+table{border-collapse:collapse;width:100%}
+th{position:sticky;top:0;background:var(--surface);z-index:2;text-align:left;font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);padding:14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{vertical-align:top;padding:14px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:700;color:var(--ink)}
+
+pre.term{font-family:var(--mono);font-size:12px;line-height:1.62;background:var(--code-bg);color:var(--code-ink);border:1px solid var(--code-line);border-radius:16px;padding:16px 18px;overflow:auto;margin:14px 0 0;white-space:pre}
+pre.term .c{color:var(--code-c)} pre.term .k{color:var(--code-k)}
+pre.term .g{color:var(--code-g)} pre.term .r{color:var(--code-r)} pre.term .y{color:var(--code-y)}
+pre.light{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code-light-bg);color:var(--code-light-ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;overflow:auto;margin:12px 0 0;white-space:pre}
+
+/* accordion */
+.fam{background:var(--surface);border:1px solid var(--line-solid);border-radius:18px;overflow:hidden;margin-bottom:10px;transition:border-color .18s}
+.fam.open{border-color:var(--line-strong);box-shadow:var(--shadow-2)}
+.fam-head{display:grid;grid-template-columns:46px 1fr auto;gap:16px;align-items:center;padding:20px 22px;cursor:pointer;width:100%;text-align:left;background:none;border:none;color:var(--ink);font:inherit}
+.fam-dot{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;font-family:var(--serif);font-size:19px;color:var(--on-accent);background:var(--blue);font-weight:700}
+.fam-title{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.fam-sub{font-family:var(--mono);font-size:11px;color:var(--ink-dim);margin-top:3px}
+.fam-toggle{font-family:var(--mono);font-size:20px;color:var(--ink-dim);transition:transform .2s}
+.fam.open .fam-toggle{transform:rotate(45deg)}
+.fam-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;border-top:1px solid transparent}
+.fam.open .fam-body{grid-template-rows:1fr;border-top-color:var(--line-solid)}
+.fam-body>div{overflow:hidden}
+.fam-inner{padding:18px 22px 22px;color:var(--ink-3);font-size:14.5px;line-height:1.6}
+
+/* ============================ footer ============================ */
+.footer{padding:34px 0 60px;color:var(--ink-dim);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
+.footer a{color:var(--blue)}
+.verstamp{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);line-height:1.6}
+
+@media(max-width:960px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .navlinks{display:none}
+  .menubtn{display:flex}
+  .contact-strip-inner{padding:7px 14px;justify-content:center;gap:6px}
+  .contact-link,.themetoggle{flex:1;justify-content:center;max-width:130px;padding:7px 8px;font-size:11px}
+  .hero{min-height:auto;padding:36px 0}
+  .section{padding:48px 0}
+}
+
+/* ============================ field-guide additions (tokens only) ============================ */
+.prose p{max-width:78ch;font-size:16.5px;line-height:1.66;margin:0 0 16px}
+.prose p b{color:var(--ink)}
+.prose ul{max-width:78ch;color:var(--ink-3);font-size:16px;line-height:1.6;padding-left:20px}
+.prose li{margin:0 0 8px}
+.lead-in{font-family:var(--serif);font-size:22px;line-height:1.4;color:var(--ink-2);max-width:62ch;margin:0 0 22px}
+.flow{display:grid;gap:12px;margin:8px 0 0}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow-2)}
+.step .num{width:42px;height:42px;border-radius:12px;background:var(--blue-soft);color:var(--blue-ink);font-family:var(--mono);font-weight:700;font-size:15px;display:grid;place-items:center}
+.step h4{margin:0 0 5px;font-size:18px;letter-spacing:-.03em;color:var(--ink)}
+.step p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink-3)}
+.step .paid{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:11.5px;color:var(--green-ink);background:var(--green-soft);border-radius:999px;padding:5px 10px}
+.stackwrap{margin:18px 0 6px}
+.stack{display:flex;height:46px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2)}
+.stack>div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--on-accent);white-space:nowrap;overflow:hidden;min-width:0}
+.sb{background:var(--blue)} .sg{background:var(--green)} .so{background:var(--orange)} .sp{background:var(--purple)} .sr{background:var(--red)} .sn{background:var(--ink-dim)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:12.5px;color:var(--ink-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.calc{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px}
+.field{margin:0 0 16px}
+.field label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.field label output{font-family:var(--mono);font-weight:700;color:var(--blue-ink)}
+.field input[type=range]{width:100%;accent-color:var(--blue)}
+.field .hint{font-size:11.5px;color:var(--ink-dim);margin-top:3px}
+.outs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.outs .stat .n{font-size:32px}
+.outs .stat.wide{grid-column:1/-1}
+.calc-note{font-size:13px;color:var(--ink-3);margin-top:14px;line-height:1.55}
+.searchbox{width:100%;max-width:560px;padding:13px 18px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;margin:0 0 18px}
+.searchbox::placeholder{color:var(--ink-dim)}
+.gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.term{background:var(--surface);border:1px solid var(--line-solid);border-radius:16px;padding:14px 16px}
+.term b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px;letter-spacing:-.01em}
+.term span{font-size:13px;color:var(--ink-3);line-height:1.5}
+.term[hidden]{display:none}
+.gcount{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);margin:-8px 0 14px}
+.srclist{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--ink-3)}
+.srclist a{color:var(--blue-ink);text-decoration:underline;text-underline-offset:2px}
+.numlist{counter-reset:n;list-style:none;padding:0;margin:0}
+.numlist li{counter-increment:n;position:relative;padding:0 0 14px 40px;color:var(--ink-3);font-size:15px;line-height:1.55;max-width:84ch}
+.numlist li::before{content:counter(n);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;background:var(--surface-3);border:1px solid var(--line);font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink-2);display:grid;place-items:center}
+.numlist li b{color:var(--ink)}
+.asof{font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.04em}
+@media(max-width:960px){
+  .calc-grid{grid-template-columns:1fr}
+  .gloss{grid-template-columns:1fr}
+  .stack>div{font-size:9.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR: contact + theme toggle ===================== -->
+<div class="topbar">
+  <div class="contact-strip">
+    <div class="contact-strip-inner">
+      <a class="contact-link" href="/cdn-cgi/l/email-protection#b4c4dbdad1d8c7dbdaf4d3d9d5ddd89ad7dbd9" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+        <span>Email</span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/ponelson/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V19h3.38V8.5ZM5.25 3A1.96 1.96 0 1 0 5.25 6.92 1.96 1.96 0 0 0 5.25 3ZM20.44 13.08c0-3.16-1.68-4.63-3.93-4.63-1.81 0-2.62.99-3.08 1.69V8.5h-3.38V19h3.38v-5.2c0-1.37.26-2.7 1.96-2.7 1.68 0 1.7 1.57 1.7 2.79V19h3.38l-.03-5.92Z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a class="contact-link" href="https://ponelson.github.io/pon/" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.73.5.9 5.34.9 11.6c0 4.9 3.17 9.06 7.57 10.53.55.1.75-.24.75-.53v-1.86c-3.08.67-3.73-1.49-3.73-1.49-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.49 0-1.21.43-2.2 1.14-2.98-.11-.28-.5-1.41.11-2.94 0 0 .93-.3 3.05 1.14.88-.25 1.83-.37 2.77-.37.94 0 1.89.13 2.78.37 2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.07 5.48.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.76.53 4.39-1.47 7.56-5.63 7.56-10.53C23.1 5.34 18.27.5 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button class="themetoggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle light or dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-13.5a1 1 0 0 1 1 1V6a1 1 0 1 1-2 0V4.5a1 1 0 0 1 1-1Zm0 15a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM3.5 12a1 1 0 0 1 1-1H6a1 1 0 1 1 0 2H4.5a1 1 0 0 1-1-1Zm14.5 0a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H19a1 1 0 0 1-1-1ZM5.6 5.6a1 1 0 0 1 1.4 0l1.1 1.1a1 1 0 0 1-1.4 1.4L5.6 7a1 1 0 0 1 0-1.4Zm10.3 10.3a1 1 0 0 1 1.4 0l1.1 1.1a1 1 0 0 1-1.4 1.4l-1.1-1.1a1 1 0 0 1 0-1.4Zm2.5-10.3a1 1 0 0 1 0 1.4L17.3 8.1a1 1 0 1 1-1.4-1.4L17 5.6a1 1 0 0 1 1.4 0ZM8.1 15.9a1 1 0 0 1 0 1.4L7 18.4A1 1 0 0 1 5.6 17l1.1-1.1a1 1 0 0 1 1.4 0Z"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">Streaming From the Signal Up<span class="vtag">v1.1</span></div>
+      <div class="navlinks" id="navlinks"></div>
+      <button class="menubtn" id="menubtn" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+    </div>
+    <div class="drawer" id="drawer"></div>
+  </nav>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="wrap">
+    <!-- HEADER VERSION STAMP — required -->
+    <div class="eyebrow">Industry Mechanics &nbsp;/&nbsp; Field Guide &nbsp;/&nbsp; <b>v1.1</b> &nbsp;&middot;&nbsp; 29 November 2026, 5:19 PM ET &nbsp;&middot;&nbsp; <span class="mono">build 2026-11-29T17:19-05:00</span></div>
+    <h1 class="h1">Streaming <em>from the signal up</em></h1>
+    <p class="lede">Television ran for forty years on a machine that charged every household for every channel whether they watched or not. Streaming took that machine apart. This guide explains the old bundle, the new subscriber math, why sports rights still clear at record prices, and who keeps the dollar a viewer spends.</p>
+    <div class="hero-actions"><a class="cta" href="#primer">Start from zero</a><a class="cta secondary" href="#calc">Run the numbers</a><a class="cta secondary" href="#glossary">Glossary</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="primer" data-nav="Primer">
+    <div class="wrap">
+      <div class="kicker">01 · Start from zero</div>
+      <h2>The bundle was a tax everyone paid</h2>
+      <p class="sub">To understand streaming you have to understand what it replaced: a pricing machine in which every pay-TV household paid for every network, so that networks were paid whether or not anyone watched.</p>
+      <div class="prose">
+        <p>Cable networks have two revenue streams. <b>Advertising</b> is the obvious one. The bigger and steadier one is the <b>affiliate fee</b>: a monthly charge per subscriber that the distributor (Comcast, Charter, DirecTV, YouTube TV) pays the network for the right to carry it, multiplied across every home that gets the channel's tier. A network carried in 80 million homes at $1 a month earns nearly $1 billion a year before selling a single ad. ESPN, the most expensive basic-cable network by a wide margin, has long charged around ten times that, by industry estimates.</p>
+        <p>Broadcasters (ABC, CBS, NBC, Fox) are free over the air, but since the 1992 Cable Act they have been able to demand <b>retransmission consent</b> fees from distributors that carry their signal. Local stations then pass a share up to their network as <b>reverse compensation</b>. Retrans grew from almost nothing in 2005 into one of the largest line items on a cable bill.</p>
+        <p>The genius of the bundle was <b>cross-subsidy</b>. The household that never watched sports still paid for ESPN; the sports fan paid for the cooking channel. Low-viewership networks survived on fees from people who never tuned in, and all of it was enforced by carriage contracts requiring distributors to put networks in their most widely sold tier (<b>penetration minimums</b>). Prices rose faster than inflation for twenty years, because networks raised fees and distributors passed them on.</p>
+        <p><b>Streaming broke the enforcement.</b> Once a viewer could buy a single service, cancel it at will, and get video over broadband the cable company also sold, the cross-subsidy leaked out. Every household that cut the cord stopped paying fees to every network at once, while the networks' costs, especially sports rights, kept rising.</p>
+      </div>
+      <div class="panel invert" style="margin-top:24px">
+        <h3>The whole story in one sentence</h3>
+        <p>Pay TV monetized reach (every home pays, watched or not); streaming monetizes engagement (only people who choose you pay, and they can leave next month). Every strategic move in the industry since 2019 is an attempt to rebuild some of the bundle's lock-in inside the new model.</p>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="chain" data-nav="The chain">
+    <div class="wrap">
+      <div class="kicker">02 · Rights to eyeballs</div>
+      <h2>Eight hands between a story and a screen</h2>
+      <p class="sub">The same program can pass through all of these, and each hand takes a cut. Vertical integration means one company often owns several steps.</p>
+      <div class="flow">
+        <div class="step"><div class="num">1</div><div><h4>Rights holder</h4><p>A league, a novelist, a format owner, a studio with a library. Owns the underlying IP or the event.</p><span class="paid">Paid: rights fees, option and purchase prices, format royalties</span></div></div>
+        <div class="step"><div class="num">2</div><div><h4>Producer and studio</h4><p>Develops and makes the show or film. Either owns it and licenses it out, or makes it for a single buyer who owns it ("work for hire").</p><span class="paid">Paid: production fees, license fees, cost-plus premiums, backend (where it still exists)</span></div></div>
+        <div class="step"><div class="num">3</div><div><h4>Talent and guilds</h4><p>Writers, directors, actors, crews. Union contracts set minimums and residuals; the 2023 strikes added streaming-specific terms such as the writers' viewership bonus.</p><span class="paid">Paid: fees, residuals, performance bonuses, profit participation</span></div></div>
+        <div class="step"><div class="num">4</div><div><h4>Network or streamer</h4><p>Commissions or licenses content, schedules or surfaces it, sells ads, sets the subscription price.</p><span class="paid">Paid: affiliate fees, subscriptions, advertising, licensing to others</span></div></div>
+        <div class="step"><div class="num">5</div><div><h4>Distributor</h4><p>Cable, satellite and telco (MVPDs), internet bundles (vMVPDs like YouTube TV), and resellers (Amazon Channels, Apple TV channels). Packages services and bills the customer.</p><span class="paid">Paid: the subscriber's bill, minus what it pays programmers; set-top box and broadcast fees; share of local ad time</span></div></div>
+        <div class="step"><div class="num">6</div><div><h4>Platform and device</h4><p>Roku, Amazon Fire TV, Google TV, Apple TV, Samsung and LG smart TVs, game consoles. Owns the home screen and the remote.</p><span class="paid">Paid: share of in-app subscription revenue, a slice of the app's ad inventory, placement fees, its own ads</span></div></div>
+        <div class="step"><div class="num">7</div><div><h4>Delivery</h4><p>Content-delivery networks (Akamai, Cloudflare, AWS, the streamers' own, like Netflix Open Connect) and the broadband provider that carries the last mile.</p><span class="paid">Paid: CDN fees; the viewer's broadband bill, often to the same company that lost the TV subscription</span></div></div>
+        <div class="step"><div class="num">8</div><div><h4>Measurement and ad tech</h4><p>Nielsen and its challengers count viewers; ad tech matches ads to impressions and sells them programmatically.</p><span class="paid">Paid: measurement subscriptions; ad-tech take rates on each impression</span></div></div>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="unwind" data-nav="The unwind">
+    <div class="wrap">
+      <div class="kicker">03 · Where it stands</div>
+      <h2>Half of TV time is now streaming</h2>
+      <p class="sub">Nielsen's monthly Gauge measures share of time spent on TV screens in US homes. The most recent published month is August 2026; September and October are delayed by a one-time methodology change.</p>
+      <div class="grid g4">
+        <div class="stat"><div class="n">49.6%</div><div class="t">Streaming share of US TV time, August 2026. Cable 18.9%, broadcast 17.5%. (Nielsen)</div></div>
+        <div class="stat"><div class="n">15.8%</div><div class="t">YouTube's share of all TV viewing in August 2026, a record and about double Netflix's 7.7%. (Nielsen)</div></div>
+        <div class="stat"><div class="n">40.9M</div><div class="t">Traditional pay-TV subscribers (cable, satellite, telco) in Q1 2026, before adding internet bundles like YouTube TV.</div></div>
+        <div class="stat"><div class="n">~50M</div><div class="t">MoffettNathanson's projected floor for all US pay TV, including vMVPDs, by 2030: roughly half the peak.</div></div>
+      </div>
+      <div class="prose" style="margin-top:26px">
+        <p>Pay TV peaked at roughly 100 million US homes around 2010–2012. The decline accelerated after 2017 and hit more than 6% a year for a stretch, then started to slow in 2025 as the remaining subscribers skewed toward sports fans and older viewers less likely to leave. ESPN's linear networks still lost about 7 million subscribers in the year to late 2026, an 11.5% decline, even as Disney's sports subscription and affiliate fees rose 18% in the quarter, carried by rate increases and the new ESPN streaming service.</p>
+        <p>The surprise of the last two years is <b>YouTube</b>. It is the single biggest distributor of TV-screen time in the US, it pays almost nothing for most of what it carries (creators take a share of ad revenue instead of a license fee), and it also runs YouTube TV, the largest internet pay-TV bundle, plus NFL Sunday Ticket. Netflix's share of TV time slipped from a 9% high in December 2025 to 7.7% by August 2026, though most Netflix subscribers also use YouTube, and the two compete less for subscribers than for hours.</p>
+      </div>
+      <h3 class="sub-h">The consolidation of 2025–26</h3>
+      <div class="prose">
+        <p>Skydance closed its takeover of Paramount in August 2025. Warner Bros. Discovery then put itself up for sale. In December 2025 it agreed to sell its studios and HBO Max to Netflix in a deal valued at about $83 billion including debt; Paramount Skydance answered with a hostile bid for the whole company. On February 26, 2026, the WBD board declared Paramount's $31-a-share offer superior, and Netflix declined to match. The Justice Department cleared the deal in June, a 12-state antitrust suit led by California settled in September with conditions (including a minimum of 30 theatrical films a year and an editorial board over CNN and CBS News), and the roughly $110 billion merger closed in October 2026. The combined company owns Paramount+, HBO Max, Pluto TV, CBS, CNN, HBO, TNT and two of the five legacy studios.</p>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="submath" data-nav="Sub math">
+    <div class="wrap">
+      <div class="kicker">04 · The new unit economics</div>
+      <h2>Churn is the whole game</h2>
+      <p class="sub">A streaming service is a subscription business with an enormous fixed cost (content) and a leaky bucket. Five numbers describe it.</p>
+      <div class="grid g3">
+        <div class="card"><div class="meta"><span class="tag blue">ARPU</span></div><h3>Average revenue per user</h3><p>Monthly subscription revenue plus advertising per member. Ad tiers are priced lower but can earn similar or higher ARPU once ads are sold at scale.</p></div>
+        <div class="card"><div class="meta"><span class="tag red">Churn</span></div><h3>Monthly cancellations</h3><p>The share of subscribers who leave each month. Netflix is believed to run in the low single digits; many services run 5–8%, and "serial churners" subscribe for one show and leave.</p></div>
+        <div class="card"><div class="meta"><span class="tag orange">CAC</span></div><h3>Cost to acquire</h3><p>Marketing, free trials and partner bounties per new subscriber. Bundles with phone carriers or retailers lower CAC but lower ARPU too.</p></div>
+        <div class="card"><div class="meta"><span class="tag green">LTV</span></div><h3>Lifetime value</h3><p>Monthly margin per subscriber divided by monthly churn. Cutting churn from 6% to 3% doubles lifetime, and so doubles LTV.</p></div>
+        <div class="card"><div class="meta"><span class="tag purple">Content per sub</span></div><h3>The fixed-cost leverage</h3><p>Content spend is set years ahead and doesn't scale with subscribers. Every extra subscriber is mostly margin, which is why scale wins and sub-scale services lose money.</p></div>
+        <div class="card"><div class="meta"><span class="tag">Engagement</span></div><h3>Hours per member</h3><p>The leading indicator of churn and of ad inventory. Netflix stopped reporting subscriber counts in 2025 and points investors to revenue and engagement instead.</p></div>
+      </div>
+      <div class="prose" style="margin-top:24px">
+        <p><b>The scale benchmark.</b> Netflix guided to $51.1 billion of revenue for 2026, up 13%, at a 31.5% operating margin; its third-quarter margin was 34.6%. It also trimmed its 2026 advertising forecast to about $2.7 billion from roughly $3 billion, citing slower rollout of ad products, a reminder that ad tiers take years to monetize. Most rivals' streaming units only reached sustained profitability in 2024–25, and largely by raising prices, cracking down on password sharing, adding ad tiers and cutting content spend, not by growing into their costs.</p>
+        <p><b>Most of the growth is abroad.</b> More than half of Netflix's revenue comes from outside the US and Canada, at lower prices per member. Abroad the rules differ: the EU requires streamers' catalogs to carry at least 30% European works, and several countries, including France, Italy and Spain, require them to invest a share of local revenue in local production. Local-language hits are now a large share of what global audiences watch.</p>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="calc" data-nav="Calculator">
+    <div class="wrap">
+      <div class="kicker">05 · Run the numbers</div>
+      <h2>What a subscriber is worth</h2>
+      <p class="sub">Set price, ad revenue, variable cost, churn and acquisition cost. The outputs show lifetime value, payback, and how many new subscribers a service needs every year just to stand still.</p>
+      <div class="calc">
+        <div class="calc-grid">
+          <div>
+            <div class="field"><label for="sPrice">Monthly price (net of taxes, partner fees) <output id="oPrice"></output></label><input type="range" id="sPrice" min="3" max="30" step="0.5" value="15.5"></div>
+            <div class="field"><label for="sAd">Ad revenue per subscriber per month <output id="oAd"></output></label><input type="range" id="sAd" min="0" max="12" step="0.25" value="2"><div class="hint">Zero for ad-free tiers; a few dollars for a maturing ad tier</div></div>
+            <div class="field"><label for="sVar">Variable cost per sub per month <output id="oVar"></output></label><input type="range" id="sVar" min="0" max="10" step="0.25" value="2"><div class="hint">Delivery, payments, customer service, app-store or reseller share. Excludes content, which is fixed.</div></div>
+            <div class="field"><label for="sChurn">Monthly churn <output id="oChurn"></output></label><input type="range" id="sChurn" min="0.5" max="12" step="0.1" value="4"></div>
+            <div class="field"><label for="sCac">Acquisition cost per gross add <output id="oCac"></output></label><input type="range" id="sCac" min="0" max="200" step="5" value="60"></div>
+            <div class="field"><label for="sBase">Subscriber base <output id="oBase"></output></label><input type="range" id="sBase" min="1" max="300" step="1" value="50"><div class="hint">Millions</div></div>
+            <div class="field"><label for="sContent">Annual content + overhead (fixed) <output id="oContent"></output></label><input type="range" id="sContent" min="0.5" max="40" step="0.5" value="6"><div class="hint">Billions of dollars</div></div>
+          </div>
+          <div class="outs">
+            <div class="stat"><div class="n" id="rLife">—</div><div class="t">Average subscriber lifetime</div></div>
+            <div class="stat"><div class="n" id="rLtv">—</div><div class="t">Lifetime contribution per subscriber (before content)</div></div>
+            <div class="stat"><div class="n" id="rRatio">—</div><div class="t">LTV ÷ acquisition cost</div></div>
+            <div class="stat"><div class="n" id="rPay">—</div><div class="t">Months to pay back acquisition cost</div></div>
+            <div class="stat wide"><div class="n" id="rAdds">—</div><div class="t">Gross adds needed per year just to keep the base flat</div></div>
+            <div class="stat wide"><div class="n" id="rProfit">—</div><div class="t" id="rProfitT">Annual operating profit at steady state</div></div>
+          </div>
+        </div>
+        <p class="calc-note">Lifetime = 1 ÷ monthly churn. Contribution = price + ads − variable cost. Steady-state profit = base × 12 × contribution − content − (base × 12 × churn × CAC). A simplified model: real churn is lumpy (spikes after a hit ends or the season finishes), and retained subscribers churn less than new ones.</p>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="content" data-nav="Content">
+    <div class="wrap">
+      <div class="kicker">06 · The fixed cost</div>
+      <h2>How content is paid for and expensed</h2>
+      <p class="sub">Content is the largest cost in the business, and the accounting for it is where the reported numbers and the cash diverge.</p>
+      <div class="prose">
+        <p><b>Owned versus licensed.</b> A service can commission originals it owns outright, or license someone else's show for a term and territory. Owning costs more up front but builds a library that never has to be renewed. Licensing is cheaper and reversible. The 2019–22 "streaming wars" were partly a stampede to pull licensed shows back to their owners' own services, which turned out to cost the owners billions in forgone licensing revenue. Since 2023 licensing to rivals has come back.</p>
+        <p><b>Cost-plus.</b> Streamers commissioning originals typically pay the producer the full budget plus a premium (often described as 10–30%) and own all rights worldwide in perpetuity. Talent gets paid up front instead of sharing in a hit's success, which shifts risk to the platform and caps the upside for creators. Traditional TV deficit-financed shows and let producers profit from syndication; that backend mostly disappeared.</p>
+        <p><b>Amortization.</b> Content cost is capitalized as an asset and expensed over its expected viewing life. Netflix amortizes on an accelerated schedule because most viewing happens soon after release; it expects over 90% of a title's cost to be expensed within four years of its debut. Cash spent on content typically runs ahead of amortization when a service is growing its slate, which is why cash flow lagged reported profit for years.</p>
+        <p><b>Windows.</b> Films still move through a sequence: theaters (now about 45 days exclusive for many studio releases, down from roughly 90 before 2020), premium video on demand, a "Pay-1" window licensed exclusively to one streamer or network, then later windows and free ad-supported services. Each window is priced separately, so a film is sold several times.</p>
+      </div>
+      <div class="fieldnote"><b>Connection.</b> The profit-participation fights that follow from this structure (distribution fees, overhead charges, interest on negative cost) are covered in the Hollywood Accounting guide. Streaming's cost-plus model mostly replaced those fights with a single negotiated premium.</div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="sports" data-nav="Sports rights">
+    <div class="wrap">
+      <div class="kicker">07 · The last appointment viewing</div>
+      <h2>Why sports rights keep going up</h2>
+      <p class="sub">Live sports are the one programming category that reliably gathers huge simultaneous audiences, can't be binged later, and is mostly immune to ad skipping. That makes them both the glue of the old bundle and the main acquisition tool of the new one.</p>
+      <div class="tablewrap"><div class="table-scroll">
+        <table>
+          <thead><tr><th>Property</th><th>Main US partners</th><th>Deal shape</th></tr></thead>
+          <tbody>
+            <tr><td>NFL</td><td>CBS, Fox, NBC, ESPN/ABC, Amazon (Thursday), YouTube (Sunday Ticket), Netflix (Christmas)</td><td>About $110 billion over 11 seasons from 2023, with league opt-outs after the 2029 season (ESPN's after 2030). Through 2026 the league pressed partners to renegotiate early, paying much more now in exchange for dropping the opt-out; Fox said it would wait for the opt-out window, CBS was in talks, and Netflix extended through the 2029–30 season with more games. The NFL also took a 10% stake in ESPN in exchange for NFL Network and other assets.</td></tr>
+            <tr><td>NBA</td><td>Disney/ESPN, NBC/Peacock, Amazon</td><td>About $76 billion over 11 seasons from 2025–26. Warner's TNT lost the NBA after nearly four decades, keeping a license to produce <i>Inside the NBA</i> for ESPN.</td></tr>
+            <tr><td>MLB</td><td>Fox, TBS, NBC/Peacock, Netflix, ESPN (MLB.TV)</td><td>New national packages from 2026 after ESPN exited its Sunday-night deal; Netflix took marquee events.</td></tr>
+            <tr><td>College football</td><td>ESPN, Fox, CBS, NBC, TNT</td><td>Conference deals (SEC, Big Ten) plus the expanded playoff, now ESPN's most valuable property after the NFL.</td></tr>
+            <tr><td>Soccer</td><td>Fox/Telemundo (World Cup 2026), NBC (Premier League), Apple (MLS)</td><td>The 2026 World Cup, played in North America, drove a two-month surge in US TV viewing in June and July.</td></tr>
+            <tr><td>Formula 1</td><td>Apple</td><td>US rights moved from ESPN to Apple starting in 2026.</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+      <div class="prose" style="margin-top:22px">
+        <p><b>The squeeze.</b> Rights fees are fixed for a decade; the subscriber base that pays for them is shrinking. Networks have responded by raising affiliate fees, launching direct-to-consumer versions (ESPN's full streaming service launched in August 2025, alongside Fox One), and splitting packages among more buyers. Leagues have responded by selling to tech companies with other reasons to want sports: Amazon sells Prime memberships and ads, YouTube sells YouTube TV and Premium, Apple sells hardware and services.</p>
+        <p><b>Regional sports networks</b> show what happens when the bundle money runs out. RSNs were priced on near-universal carriage; when Diamond Sports (the former Bally Sports) went bankrupt in 2023, several teams moved to free over-the-air broadcasts plus their own streaming apps, taking less money for more reach.</p>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="carriage" data-nav="Carriage">
+    <div class="wrap">
+      <div class="kicker">08 · Distribution</div>
+      <h2>Carriage fights and the home screen</h2>
+      <p class="sub">Whoever controls access to the viewer gets paid. That used to be the cable company. Increasingly it's the TV operating system.</p>
+      <div class="grid g2">
+        <div class="card"><div class="meta"><span class="tag orange">Carriage</span></div><h3>How a blackout happens</h3><p>Every few years a distributor and a programmer renegotiate fees, tiering and digital rights. If they deadlock, the channels go dark for that distributor's subscribers until one side blinks. The pressure is symmetrical: the programmer loses fees and ad reach; the distributor loses subscribers. Recent fights also bundle in rights to the programmer's streaming apps, so the distributor's customers get them "included."</p></div>
+        <div class="card"><div class="meta"><span class="tag blue">Platforms</span></div><h3>What the TV OS takes</h3><p>Platforms like Roku, Fire TV and Google TV typically negotiate a share of a streaming app's ad inventory (often cited around 30% for Roku), a share of subscriptions sold through the platform, and paid placement on the home screen and remote buttons. Smart-TV makers sell the same things and collect viewing data via automatic content recognition.</p></div>
+        <div class="card"><div class="meta"><span class="tag purple">Resellers</span></div><h3>Channels stores</h3><p>Amazon Channels, Apple TV channels and YouTube Primetime Channels resell subscriptions to other services, keep a share, and own the customer relationship. For smaller services they are the cheapest acquisition channel and the biggest risk of disintermediation.</p></div>
+        <div class="card"><div class="meta"><span class="tag green">Bundles again</span></div><h3>The re-bundle</h3><p>Disney+ with Hulu and HBO Max; ESPN with Fox One; streaming services bundled into phone and broadband plans. Bundles cut churn sharply, which is worth more than the discount. The bundle is coming back, this time sold by streamers and telcos rather than imposed by cable contracts.</p></div>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="ads" data-nav="Advertising">
+    <div class="wrap">
+      <div class="kicker">09 · The other revenue stream</div>
+      <h2>How TV advertising is bought and sold</h2>
+      <p class="sub">Advertising pays for broadcast TV entirely, for cable networks partly, and increasingly for streaming. The way it's sold is changing as much as the way it's watched.</p>
+      <div class="grid g2">
+        <div class="card"><div class="meta"><span class="tag orange">Linear</span></div><h3>Upfronts, ratings and make-goods</h3><p>Networks pre-sell most of a season's inventory each spring in the upfronts, guaranteeing advertisers an audience size measured by Nielsen ratings (typically live plus three or seven days of delayed viewing, "C3" or "C7"). If a show under-delivers, the network owes free ad time, called make-goods. What's left is sold closer to air in the scatter market, at prices that rise or fall with demand.</p></div>
+        <div class="card"><div class="meta"><span class="tag blue">Streaming</span></div><h3>Addressable and programmatic</h3><p>Streaming ads can be targeted to a household rather than a program, bought through automated auctions, and measured by impressions served. Ad loads are lighter than cable's, so prices per thousand viewers (CPMs) are usually higher, but sell-through depends on the service's ad technology and data. Netflix cut its 2026 ad outlook because its ad tools rolled out more slowly than planned.</p></div>
+        <div class="card"><div class="meta"><span class="tag purple">Scale shortcut</span></div><h3>Turning ads on by default</h3><p>In January 2024 Amazon put ads into Prime Video for every member who didn't pay extra to remove them, creating one of the largest ad-supported streaming audiences overnight. It also sells ads tied to its retail data, which TV networks cannot match.</p></div>
+        <div class="card"><div class="meta"><span class="tag green">Free TV</span></div><h3>FAST and the long tail</h3><p>Free ad-supported channels (Pluto, Tubi, Roku Channel, Samsung TV Plus) monetize library programming that no subscription service would pay for. Low prices per hour, near-zero content cost.</p></div>
+      </div>
+      <div class="warning"><b>Measurement is the battleground.</b> Ad prices depend on agreed audience numbers. Nielsen's methodology changes, the rise of alternative currencies, and streamers' own first-party data mean buyers and sellers often don't agree on how many people saw an ad. Sports and live events command a premium partly because their audiences are the least disputed.</div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="dollar" data-nav="Who gets paid">
+    <div class="wrap">
+      <div class="kicker">10 · Follow the dollar</div>
+      <h2>Two bills, two very different splits</h2>
+      <p class="sub">Both bars are illustrative. The first is built from major cable operators' programming costs running at roughly two-thirds of video revenue. The second is built from Netflix's 2026 guidance of a 31.5% operating margin and its recent expense mix.</p>
+      <h3 class="sub-h">$100 of a traditional cable TV bill (video only)</h3>
+      <div class="stackwrap">
+        <div class="stack" role="img" aria-label="Illustrative split of a cable TV bill">
+          <div class="sr" style="width:25%">Sports nets ~25</div>
+          <div class="so" style="width:17%">Broadcast retrans ~17</div>
+          <div class="sp" style="width:25%">Other cable nets ~25</div>
+          <div class="sn" style="width:33%">Distributor costs + margin ~33</div>
+        </div>
+        <div class="legend"><span><i class="sr"></i>ESPN, regional sports, other sports networks</span><span><i class="so"></i>Local broadcast stations (and their networks via reverse comp)</span><span><i class="sp"></i>Entertainment, news, kids' networks</span><span><i class="sn"></i>Network operations, boxes, service, distributor profit</span></div>
+      </div>
+      <h3 class="sub-h">$100 of a scaled streamer's revenue</h3>
+      <div class="stackwrap">
+        <div class="stack" role="img" aria-label="Illustrative split of streaming revenue">
+          <div class="sb" style="width:50%">Content + cost of revenue ~50</div>
+          <div class="so" style="width:7%">Mktg</div>
+          <div class="sp" style="width:7%">Tech</div>
+          <div class="sn" style="width:4.5%">G&amp;A</div>
+          <div class="sg" style="width:31.5%">Operating profit ~31.5</div>
+        </div>
+        <div class="legend"><span><i class="sb"></i>Content amortization, production, delivery, payments</span><span><i class="so"></i>Marketing</span><span><i class="sp"></i>Technology and development</span><span><i class="sn"></i>General and administrative</span><span><i class="sg"></i>Operating profit</span></div>
+      </div>
+      <div class="prose" style="margin-top:20px">
+        <p>In the cable bill, about two-thirds of the money flows straight to programmers, and sports take the largest single share, paid by every subscriber. In the streaming dollar, the platform keeps the content cost in-house and earns the margin directly from people who chose to pay. A sub-scale streamer has the same cost categories but spreads them over far fewer subscribers, which is why consolidation has been the industry's answer.</p>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="players" data-nav="Players">
+    <div class="wrap">
+      <div class="kicker">11 · Who's who</div>
+      <h2>The companies, late 2026</h2>
+      <div class="tablewrap"><div class="table-scroll">
+        <table>
+          <thead><tr><th>Company</th><th>Streaming</th><th>Linear and studios</th><th>Position</th></tr></thead>
+          <tbody>
+            <tr><td>Netflix</td><td>Netflix (ad and ad-free tiers)</td><td>Own studios; no linear</td><td>The scale leader by revenue and margin; walked away from WBD rather than overpay</td></tr>
+            <tr><td>YouTube (Alphabet)</td><td>YouTube, YouTube TV, Premium, NFL Sunday Ticket</td><td>None; creator economy</td><td>Largest share of US TV time; largest internet pay-TV bundle</td></tr>
+            <tr><td>Disney</td><td>Disney+, Hulu, ESPN streaming</td><td>ABC, ESPN, FX, Disney, Pixar, Marvel, Lucasfilm</td><td>No. 2 media distributor by TV time; NFL owns 10% of ESPN</td></tr>
+            <tr><td>Paramount Skydance</td><td>Paramount+, HBO Max, Pluto TV, Discovery+</td><td>CBS, CNN, HBO, TNT, Discovery, MTV; Paramount and Warner Bros. studios</td><td>Closed the ~$110 billion WBD merger in October 2026; integration under David Ellison</td></tr>
+            <tr><td>Comcast / NBCUniversal</td><td>Peacock</td><td>NBC, Telemundo, Universal; most cable networks spun into Versant</td><td>Also the largest cable distributor, on both sides of every carriage fight</td></tr>
+            <tr><td>Amazon</td><td>Prime Video (ads by default), Channels</td><td>MGM, Amazon MGM Studios</td><td>Thursday Night Football, NBA; content subsidized by Prime and ads</td></tr>
+            <tr><td>Apple</td><td>Apple TV</td><td>Own studio</td><td>F1, MLS; premium originals as a services-bundle feature</td></tr>
+            <tr><td>Fox</td><td>Fox One, Tubi</td><td>Fox broadcast, Fox News, FS1</td><td>Sold its film and TV studios to Disney in 2019; bet on news, sports and free streaming</td></tr>
+            <tr><td>Roku</td><td>Roku Channel</td><td>None</td><td>TV OS and ad platform</td></tr>
+            <tr><td>Charter, Comcast, DirecTV, EchoStar</td><td>Bundled streaming apps</td><td>Distributors</td><td>Video subscriber losses slowing; broadband is the real business</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="tricks" data-nav="Tricks">
+    <div class="wrap">
+      <div class="kicker">12 · How the game is actually played</div>
+      <h2>Tricks, tells and tax angles</h2>
+      <ol class="numlist">
+        <li><b>Change the metric when it turns.</b> Services highlight subscribers while they grow and switch to revenue, engagement or "households reached" when they don't. A disclosure change is itself information.</li>
+        <li><b>Wholesale subscribers.</b> A service bundled free into a phone plan or a cable package counts as a subscriber at a fraction of retail ARPU. Ask how many subs are wholesale and what they pay.</li>
+        <li><b>Penetration minimums and tiering.</b> Carriage contracts require a network to sit in tiers reaching a set share of the distributor's customers; breaching it triggers penalties or higher rates. That clause, more than viewer demand, kept small networks alive.</li>
+        <li><b>Most-favored-nation clauses.</b> A programmer promises a distributor it will get any better term given to a rival. MFNs make it hard to experiment with cheaper skinny bundles.</li>
+        <li><b>Accelerated amortization.</b> Front-loaded expensing makes a growing slate look costlier in the income statement and makes reported margins expand when spending levels off. Compare cash content spend with amortization.</li>
+        <li><b>Write-offs to save residuals.</b> Pulling titles from a service and writing them off can reduce ongoing residual and licensing costs; WBD did this at scale in 2022. It also makes the work unavailable to viewers.</li>
+        <li><b>Related-party licensing.</b> A conglomerate's studio licensing to its own streamer sets a price that determines profit participations and taxes. Below-market intra-company pricing is the modern version of the old profit-participation fights.</li>
+        <li><b>Production incentives.</b> Most US states and many countries offer credits on local production spend (Georgia's 30% transferable credit; the UK's expenditure credit; Canadian and Australian offsets). Transferable credits are sold to third-party taxpayers at a discount, turning a tax break into cash.</li>
+        <li><b>Price increases with grandfathering.</b> New prices apply to new subscribers first; existing ones are migrated later. ARPU keeps rising for quarters after the announcement.</li>
+        <li><b>Password-sharing enforcement as a price rise.</b> Charging for extra members raises revenue without raising the headline price.</li>
+        <li><b>Ad tier anchoring.</b> A cheap ad tier with similar ARPU to the ad-free tier lets a service raise the ad-free price while advertising a low entry price.</li>
+      </ol>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="glossary" data-nav="Glossary">
+    <div class="wrap">
+      <div class="kicker">13 · Terms</div>
+      <h2>Glossary</h2>
+      <p class="sub">Type to filter.</p>
+      <input class="searchbox" id="glossSearch" type="search" placeholder="Search terms, e.g. retrans, churn, FAST" aria-label="Search glossary">
+      <div class="gcount" id="glossCount"></div>
+      <div class="gloss">
+        <div class="term"><b>MVPD</b><span>Multichannel video programming distributor: cable, satellite or telco TV provider.</span></div>
+        <div class="term"><b>vMVPD</b><span>Virtual MVPD: a pay-TV bundle delivered over the internet (YouTube TV, Hulu + Live TV, Sling, Fubo).</span></div>
+        <div class="term"><b>Affiliate fee</b><span>Monthly per-subscriber fee a distributor pays a network to carry it.</span></div>
+        <div class="term"><b>Retransmission consent</b><span>A broadcaster's right to charge distributors for carrying its signal.</span></div>
+        <div class="term"><b>Reverse compensation</b><span>The share of retrans fees local stations pay up to their broadcast network.</span></div>
+        <div class="term"><b>Must-carry</b><span>The alternative to retrans: a station can require carriage but then can't charge for it.</span></div>
+        <div class="term"><b>Penetration minimum</b><span>Contract term requiring a network to reach a set share of a distributor's subscribers.</span></div>
+        <div class="term"><b>Tiering</b><span>Which package a network sits in. Basic tier means near-universal fees.</span></div>
+        <div class="term"><b>Skinny bundle</b><span>A smaller, cheaper channel package, usually without the most expensive networks.</span></div>
+        <div class="term"><b>Cord cutter / cord never</b><span>A household that dropped pay TV / one that never had it.</span></div>
+        <div class="term"><b>SVOD</b><span>Subscription video on demand (Netflix, Disney+).</span></div>
+        <div class="term"><b>AVOD</b><span>Advertising-supported video on demand, free or on an ad tier.</span></div>
+        <div class="term"><b>FAST</b><span>Free ad-supported streaming TV: linear-style channels streamed for free (Pluto, Tubi, Roku Channel).</span></div>
+        <div class="term"><b>TVOD / PVOD</b><span>Transactional or premium video on demand: renting or buying a title, often a new film.</span></div>
+        <div class="term"><b>DTC</b><span>Direct to consumer: a network selling itself straight to viewers.</span></div>
+        <div class="term"><b>ARPU / ARM</b><span>Average revenue per user / per membership, monthly.</span></div>
+        <div class="term"><b>Churn</b><span>The share of subscribers who cancel in a period, usually quoted monthly.</span></div>
+        <div class="term"><b>Gross adds / net adds</b><span>New subscribers / new minus cancellations.</span></div>
+        <div class="term"><b>LTV</b><span>Lifetime value: margin a subscriber produces before leaving.</span></div>
+        <div class="term"><b>CAC</b><span>Customer acquisition cost.</span></div>
+        <div class="term"><b>Serial churner</b><span>A viewer who subscribes for one show and cancels.</span></div>
+        <div class="term"><b>Cost-plus</b><span>Paying a producer the budget plus a fixed premium in exchange for all rights.</span></div>
+        <div class="term"><b>Deficit financing</b><span>The old TV model: a network pays less than cost; the producer owns the show and profits later from syndication.</span></div>
+        <div class="term"><b>Backend</b><span>Profit participation after release. Largely replaced in streaming by upfront fees.</span></div>
+        <div class="term"><b>Residuals</b><span>Guild-mandated payments to talent when work is reused.</span></div>
+        <div class="term"><b>Window</b><span>An exclusive period for one form of distribution (theatrical, PVOD, Pay-1).</span></div>
+        <div class="term"><b>Pay-1</b><span>The first subscription window for a film after theaters and home entertainment.</span></div>
+        <div class="term"><b>Library</b><span>Previously released titles. The cheapest hours on any service.</span></div>
+        <div class="term"><b>Amortization</b><span>Expensing the capitalized cost of content over its expected viewing life.</span></div>
+        <div class="term"><b>Upfronts</b><span>The annual spring market where networks pre-sell ad inventory for the coming season.</span></div>
+        <div class="term"><b>CPM</b><span>Cost per thousand ad impressions.</span></div>
+        <div class="term"><b>CTV</b><span>Connected TV: internet-delivered video on a television set.</span></div>
+        <div class="term"><b>ACR</b><span>Automatic content recognition: smart TVs identifying what's on screen for measurement and ads.</span></div>
+        <div class="term"><b>CDN</b><span>Content delivery network: servers that cache video near viewers.</span></div>
+        <div class="term"><b>The Gauge</b><span>Nielsen's monthly report of US TV time by platform and distributor.</span></div>
+        <div class="term"><b>RSN</b><span>Regional sports network carrying local team games.</span></div>
+        <div class="term"><b>Opt-out</b><span>A clause letting a league exit a rights deal early, usually to renegotiate upward.</span></div>
+        <div class="term"><b>Blackout</b><span>Channels going dark on a distributor during a carriage dispute; also sports games withheld in a territory.</span></div>
+        <div class="term"><b>MFN</b><span>Most-favored-nation clause: matching the best terms given to anyone else.</span></div>
+        <div class="term"><b>C3 / C7</b><span>Ratings that count live viewing plus three or seven days of delayed viewing of the commercials.</span></div>
+        <div class="term"><b>Make-good</b><span>Free ad time a network owes when a program delivers a smaller audience than it guaranteed.</span></div>
+        <div class="term"><b>Scatter market</b><span>Ad inventory sold closer to air, after the upfronts, at market prices.</span></div>
+        <div class="term"><b>Ad load</b><span>Minutes of advertising per hour of programming.</span></div>
+        <div class="term"><b>Addressable advertising</b><span>Serving different ads to different households watching the same program.</span></div>
+        <div class="term"><b>AVMSD</b><span>The EU's Audiovisual Media Services Directive, which sets the 30% European-works quota for streaming catalogs.</span></div>
+        <div class="term"><b>Hard bundle</b><span>A bundle you can't break apart; the opposite of à la carte.</span></div>
+      </div>
+    </div>
+  </section>
+  <hr class="rule">
+
+  <section class="section" id="watch" data-nav="Watch">
+    <div class="wrap">
+      <div class="kicker">14 · What to watch</div>
+      <h2>Open questions for 2027</h2>
+      <div class="grid g2">
+        <div class="card"><h3>Can Paramount Skydance integrate WBD?</h3><p>Two studios, two news networks, HBO Max and Paramount+, heavy debt and settlement conditions. Watch whether the streaming services merge, and what gets sold.</p></div>
+        <div class="card"><h3>The NFL reopens its deals early</h3><p>The league wants partners to pay more now in exchange for dropping the 2029 opt-outs; Fox has refused to engage before then. If talks stall, the opt-outs set up an open auction where tech platforms bid against the networks.</p></div>
+        <div class="card"><h3>YouTube versus everyone</h3><p>A platform that pays creators a revenue share rather than license fees is winning TV time. That pressures the price of professional content and of TV advertising.</p></div>
+        <div class="card"><h3>Where does the pay-TV floor land?</h3><p>Slowing declines suggest a sports-and-news core of about 50 million homes. The remaining bundle will be more expensive and more sports-heavy.</p></div>
+        <div class="card"><h3>Netflix's ad business</h3><p>Ad revenue guidance was cut for 2026. The ad stack, live events and measurement determine whether ads become a second engine.</p></div>
+        <div class="card"><h3>Measurement</h3><p>Nielsen's delayed autumn 2026 Gauge after a methodology change is a reminder that the scoreboard itself is contested, and that ad pricing depends on it.</p></div>
+      </div>
+      <div class="fam" style="margin-top:28px">
+        <button class="fam-head" type="button"><div class="fam-dot">S</div><div><div class="fam-title">Sources for dated figures</div><div class="fam-sub">Checked 29 November 2026</div></div><div class="fam-toggle">+</div></button>
+        <div class="fam-body"><div><div class="fam-inner">
+          <ul class="srclist">
+            <li><a href="https://www.nielsen.com/news-center/2026/tv-viewing-cools-off-in-nielsens-august-gauge-reports-as-sports-take-a-breather-and-school-resumes/" target="_blank" rel="noopener">Nielsen, August 2026 Gauge</a></li>
+            <li><a href="https://puck.news/hollywood/2026/11/why-netflix-cant-out-youtube-youtube" target="_blank" rel="noopener">Puck on YouTube and Netflix share</a></li>
+            <li><a href="https://lightreading.com/video-streaming/50m-subs-might-be-the-floor-for-us-pay-tv" target="_blank" rel="noopener">Light Reading on MoffettNathanson's pay-TV floor</a></li>
+            <li><a href="https://cord-cutters.gadgethacks.com/news/cable-tv-decline-slowing-down-what-the-50m-forecast-means/" target="_blank" rel="noopener">Traditional pay-TV count, Q1 2026</a></li>
+            <li><a href="https://thedesk.net/2026/11/espn-fewer-cable-tv-customers-served-cord-cutting/" target="_blank" rel="noopener">The Desk on ESPN subscribers and NFL stake</a></li>
+            <li><a href="https://www.npr.org/2026/02/26/nx-s1-5727894/warner-bros-discovery-paramount-netflix" target="_blank" rel="noopener">NPR: WBD board picks Paramount</a></li>
+            <li><a href="https://www.nbcwashington.com/news/business/judge-allows-paramount-110-billion-takeover-warner-bros-discovery/4161566/" target="_blank" rel="noopener">NBC on the state settlement conditions</a></li>
+            <li><a href="https://www.thewrap.com/industry-news/deals-ma/paramount-warner-bros-discovery-merger-closes-skydance/" target="_blank" rel="noopener">TheWrap: merger closes</a></li>
+            <li><a href="https://www.earningswhispers.com/article/NFLX/4000000307" target="_blank" rel="noopener">Netflix Q3 2026 letter excerpts</a></li>
+            <li><a href="https://247wallst.com/cards/netflix-q3-2026-earnings-nflx-01m5deq0f119rjb4fjrht5sjde" target="_blank" rel="noopener">24/7 Wall St. on Netflix ad guidance</a></li>
+            <li><a href="https://frontofficesports.com/article/espn-revenue-rises-but-disneys-sports-profits-slip/" target="_blank" rel="noopener">Front Office Sports on NFL opt-outs</a></li>
+            <li><a href="https://awfulannouncing.com/nfl/fox-backing-out-early-negotiations-other-networks-follow.html" target="_blank" rel="noopener">Awful Announcing on Fox and CBS in early NFL talks</a></li>
+            <li><a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/09/nfl-shared-revenue-tops-14b-as-media-opt-out-rumors-global-ambitions-persist" target="_blank" rel="noopener">S&amp;P Global on the NFL–Netflix extension</a></li>
+          </ul>
+          <p style="margin-top:10px">Rights-deal values are the widely reported totals at signing. Cost splits are illustrative and labeled as such.</p>
+        </div></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="wrap">
+    <p>Streaming From the Signal Up is one of the Industry Mechanics field guides, alongside the mining, oil, commodities, agriculture, pharma, shipping and power-grid guides. Figures are as of late November 2026 unless dated otherwise; estimates are labeled as estimates. Nothing here is investment, legal or tax advice.</p>
+    <p class="verstamp">Streaming From the Signal Up &mdash; v1.1 &middot; build 2026-11-29T17:19-05:00 &middot; supersedes v1.0 (build 2026-11-29). Changes in v1.1: added an advertising section (upfronts, ratings guarantees, addressable and programmatic ads, FAST, measurement) and international rules; updated the NFL early-renegotiation status; corrected TNT's NBA tenure, ESPN revenue wording, Fox's history and MLB partners.</p>
+    <p style="margin-top:8px">Contact: <a href="/cdn-cgi/l/email-protection#aedec1c0cbc2ddc1c0eec9c3cfc7c280cdc1c3"><span class="__cf_email__" data-cfemail="88f8e7e6ede4fbe7e6c8efe5e9e1e4a6ebe7e5">[email&#160;protected]</span></a> &middot; <a href="https://www.linkedin.com/in/ponelson/">LinkedIn</a> &middot; <a href="https://ponelson.github.io/pon/">GitHub</a></p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ---------------- theme ---------------- */
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeToggle'),
+      lbl=document.getElementById('themeLabel'), meta=document.getElementById('themeColorMeta');
+  function read(){ try{return localStorage.getItem('theme');}catch(e){return null;} }
+  function write(v){ try{localStorage.setItem('theme',v);}catch(e){} }
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    if(lbl) lbl.textContent = (t==='dark'?'Light':'Dark');
+    if(btn) btn.setAttribute('aria-pressed', t==='dark' ? 'true':'false');
+    if(meta) meta.setAttribute('content', t==='dark' ? '#0d0d10' : '#f5f5f7');
+  }
+  var saved=read();
+  var initial = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light');
+  apply(initial);
+  if(btn) btn.addEventListener('click',function(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light':'dark';
+    apply(next); write(next);
+  });
+  if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){
+    if(!read()) apply(e.matches?'dark':'light');
+  });
+})();
+
+/* ---------------- nav from sections ---------------- */
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section.section[data-nav]'));
+  var nl=document.getElementById('navlinks'), dr=document.getElementById('drawer'), mb=document.getElementById('menubtn');
+  secs.forEach(function(s){
+    [[nl],[dr]].forEach(function(h){
+      if(!h[0])return;
+      var a=document.createElement('a');
+      a.href='#'+s.id; a.textContent=s.dataset.nav;
+      h[0].appendChild(a);
+    });
+  });
+  if(mb&&dr) mb.addEventListener('click',function(){dr.classList.toggle('open');});
+  if(dr) dr.addEventListener('click',function(e){if(e.target.tagName==='A')dr.classList.remove('open');});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      [].forEach.call(document.querySelectorAll('#navlinks a'),function(a){
+        a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id);
+      });
+    });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(function(s){io.observe(s);});
+})();
+
+/* ---------------- accordions ---------------- */
+[].forEach.call(document.querySelectorAll('.fam-head'),function(h){
+  h.addEventListener('click',function(){h.closest('.fam').classList.toggle('open');});
+});
+
+/* ---------------- glossary search ---------------- */
+(function(){
+  var box=document.getElementById('glossSearch'), cnt=document.getElementById('glossCount');
+  var terms=[].slice.call(document.querySelectorAll('.gloss .term'));
+  function run(){
+    var q=(box&&box.value||'').trim().toLowerCase(), n=0;
+    terms.forEach(function(t){
+      var hit=!q || t.textContent.toLowerCase().indexOf(q)>-1;
+      t.hidden=!hit; if(hit)n++;
+    });
+    if(cnt) cnt.textContent=n+' of '+terms.length+' terms';
+  }
+  if(box){ box.addEventListener('input',run); }
+  run();
+})();
+/* ---------------- calculator helpers ---------------- */
+function $id(i){return document.getElementById(i);}
+function num(i){var e=$id(i);return e?parseFloat(e.value):0;}
+function put(i,v){var e=$id(i);if(e)e.textContent=v;}
+function money(v,d){d=(d==null?0:d);var s=Math.abs(v)>=1e9?(v/1e9).toFixed(1)+'B':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e4?(v/1e3).toFixed(0)+'k':v.toFixed(d);return (v<0?'−$':'$')+s.replace('-','');}
+function pct(v,d){return (v*100).toFixed(d==null?1:d)+'%';}
+function bindCalc(ids,fn){ids.forEach(function(i){var e=$id(i);if(e)e.addEventListener('input',fn);});try{fn();}catch(err){}}
+
+/* ---------------- subscriber LTV calculator ---------------- */
+(function(){
+  function calc(){
+    var P=num('sPrice'),Ad=num('sAd'),V=num('sVar'),C=num('sChurn')/100,CAC=num('sCac'),B=num('sBase')*1e6,K=num('sContent')*1e9;
+    put('oPrice','$'+P.toFixed(2)); put('oAd','$'+Ad.toFixed(2)); put('oVar','$'+V.toFixed(2));
+    put('oChurn',(C*100).toFixed(1)+'%'); put('oCac','$'+CAC); put('oBase',(B/1e6)+'M'); put('oContent','$'+(K/1e9).toFixed(1)+'B');
+    var m=P+Ad-V, life=1/C, ltv=m*life;
+    put('rLife',life>=24?(life/12).toFixed(1)+' yrs':life.toFixed(1)+' mo');
+    put('rLtv',money(ltv));
+    put('rRatio',CAC>0?(ltv/CAC).toFixed(1)+'×':'∞');
+    put('rPay',m>0?(CAC/m).toFixed(1)+' mo':'never');
+    var adds=B*C*12;
+    put('rAdds',(adds/1e6).toFixed(1)+'M');
+    var prof=B*12*m - K - adds*CAC;
+    put('rProfit',money(prof));
+    var rev=B*12*(P+Ad);
+    put('rProfitT','Annual operating profit at steady state: '+(rev>0?pct(prof/rev,0):'—')+' margin on '+money(rev)+' of revenue');
+  }
+  bindCalc(['sPrice','sAd','sVar','sChurn','sCac','sBase','sContent'],calc);
+})();
+
+</script>
+</body>
+</html>
